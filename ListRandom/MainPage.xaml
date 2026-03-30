@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ListRandom.MainPage">
+
+    <VerticalStackLayout Padding="20">
+
+        <Entry x:Name="ClassEntry" Placeholder="Klasa (np. 1A)" />
+        <Entry x:Name="StudentEntry" Placeholder="Uczeń" />
+
+        <Button Text="Dodaj ucznia" Clicked="AddStudent"/>
+
+        <Picker x:Name="ClassPicker" Title="Wybierz klasę" SelectedIndexChanged="ChangeClass"/>
+
+        <CollectionView x:Name="List" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding}" FontSize="18"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Usuń zaznaczonego" Clicked="RemoveStudent"/>
+        <Button Text="Losuj" Clicked="Draw"/>
+
+        <Label x:Name="Result" FontSize="24"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
